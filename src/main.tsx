@@ -94,6 +94,9 @@ function App() {
   const gallery = w.gallery.length ? w.gallery : ["", "", "", "", "", ""];
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => {
+    if (stage === "open") main.current?.focus({ preventScroll: true });
+  }, [stage]);
+  useEffect(() => {
     document.body.style.overflow = stage === "open" ? "" : "hidden";
     return () => {
       document.body.style.overflow = "";
@@ -123,9 +126,8 @@ function App() {
           sessionStorage.setItem("wedding-open", "1");
         } catch {}
         window.scrollTo(0, 0);
-        main.current?.focus();
       },
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1700,
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1900,
     );
   }
   async function copy(value: string) {
@@ -157,7 +159,12 @@ function App() {
   }
   return (
     <>
-      <main ref={main} tabIndex={-1} inert={stage !== "open"} className="page">
+      <main
+        ref={main}
+        tabIndex={-1}
+        inert={stage !== "open"}
+        className={"page " + (stage === "open" ? "revealed" : "")}
+      >
         <section className="hero">
           <p className="eyebrow">THE WEDDING DAY</p>
           <h1>
@@ -169,11 +176,16 @@ function App() {
           <h2>
             {w.groom} <em>&</em> {w.bride}
           </h2>
-          <p>
-            {dateLabel}
-            <br />
-            {w.venue} {w.hall}
-          </p>
+          <div className="hero-info">
+            <p>
+              {dateLabel}
+              <br />
+              {w.venue} {w.hall}
+            </p>
+            <a className="quick-link" href="#location">
+              오시는 길 <span aria-hidden="true">↘</span>
+            </a>
+          </div>
           {w.musicUrl && (
             <>
               <audio ref={audio} src={w.musicUrl} loop />
@@ -224,7 +236,7 @@ function App() {
           </div>
           <p className="sub">사진을 터치하시면 크게 보실 수 있습니다.</p>
         </section>
-        <section>
+        <section id="location">
           <Heading en="LOCATION">오시는 길</Heading>
           <h3>
             {w.venue} {w.hall}
@@ -315,14 +327,16 @@ function App() {
               <span className="back" />
               <span className="letter">
                 <em>We're getting married</em>
-                <small>WITH LOVE</small>
+                <small>WITH LOVE · {w.initials}</small>
               </span>
               <span className="front" />
               <span className="bottom" />
               <span className="flap" />
+              <span className="seam seam-left" />
+              <span className="seam seam-right" />
               <span className="seal">{w.initials}</span>
             </button>
-            <p className="sub">편지 봉투를 터치해 주세요</p>
+            <p className="sub intro-hint">편지 봉투를 터치해 주세요</p>
             <button
               className="plain"
               onClick={() => {
