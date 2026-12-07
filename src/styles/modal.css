@@ -1,0 +1,195 @@
+/* ========================================
+   17. Contact Modal
+======================================== */
+
+.modal-backdrop {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 210;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: #211b17a0;
+
+  backdrop-filter: blur(3px);
+
+  animation: modal-fade 0.25s ease-out;
+}
+
+.contact-modal {
+  width: 100%;
+  max-width: 390px;
+
+  max-height: 85dvh;
+
+  padding: 26px 22px;
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  border-radius: 10px;
+
+  background: var(--paper);
+
+  box-shadow: 0 15px 45px #00000020;
+
+  animation: modal-arrival 0.3s ease-out;
+}
+
+.modal-header {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  margin-bottom: 25px;
+}
+
+.modal-header h2 {
+  margin-top: 8px;
+
+  font-size: 24px;
+}
+
+.modal-close {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: var(--muted);
+
+  font-size: 28px;
+}
+
+.contact-group {
+  margin-bottom: 24px;
+}
+
+.contact-group h3 {
+  padding: 12px 14px;
+
+  border-radius: 3px;
+
+  background: var(--tinted);
+
+  color: var(--accent);
+
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.contact-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  min-height: 76px;
+
+  padding: 13px 4px;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-person {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.contact-person small {
+  color: var(--muted);
+
+  font-size: 11px;
+}
+
+.contact-person strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.contact-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--line);
+
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: var(--accent);
+
+  text-decoration: none;
+}
+
+.contact-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.contact-icon:active {
+  background: var(--tinted);
+}
+
+.not-registered {
+  color: var(--muted);
+
+  font-size: 11px;
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-arrival {
+  from {
+    opacity: 0;
+
+    transform: translateY(14px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: none;
+  }
+}

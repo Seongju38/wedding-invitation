@@ -1,0 +1,163 @@
+/* ========================================
+   06. Envelope Animation
+======================================== */
+
+.opening .envelope .flap {
+  transform: rotateX(180deg);
+
+  animation: flap-layer 0.75s forwards;
+}
+
+.opening .envelope .letter {
+  transform: translateY(-65%);
+}
+
+.opening .envelope .seal {
+  opacity: 0;
+
+  transform: translate(-50%, -50%) scale(0.9);
+
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+
+.opening {
+  animation: intro-fade 0.5s 1.4s forwards;
+}
+
+@keyframes flap-layer {
+  0%,
+  49% {
+    z-index: 5;
+  }
+
+  50%,
+  100% {
+    z-index: 0;
+  }
+}
+
+@keyframes intro-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+.revealed .hero {
+  animation: hero-arrival 0.65s ease-out both;
+}
+
+@keyframes hero-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ========================================
+   15. Scroll Reveal
+======================================== */
+
+.scroll-reveal {
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealed .scroll-reveal:not(.is-visible):not(:focus-within) {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.scroll-reveal.is-visible,
+.scroll-reveal:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+/* ========================================
+   19. Responsive
+======================================== */
+
+@media (max-width: 350px) {
+  .page section,
+  .page footer {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .page .hero {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .greeting {
+    font-size: 14px;
+  }
+
+  .contact-modal {
+    padding: 22px 16px;
+  }
+
+  .envelope .seal {
+    width: 46px;
+    height: 46px;
+
+    font-size: 11px;
+  }
+}
+
+@media (max-height: 570px) {
+  .intro {
+    align-items: flex-start;
+  }
+
+  .intro-inner {
+    padding: 0;
+  }
+
+  .intro .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .envelope {
+    margin-top: 60px;
+    margin-bottom: 16px;
+  }
+
+  .intro-message {
+    margin: 20px 0 10px;
+  }
+
+  .lightbox {
+    justify-content: flex-start;
+  }
+}
+
+/* ========================================
+   20. Accessibility
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .revealed .scroll-reveal:not(.is-visible):not(:focus-within) {
+    opacity: 1;
+    transform: none;
+  }
+}

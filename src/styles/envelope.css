@@ -1,0 +1,276 @@
+/* ========================================
+   05. Envelope Intro
+======================================== */
+
+.intro {
+  position: fixed;
+  inset: 0;
+
+  z-index: 100;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100dvh;
+
+  padding: 24px 20px;
+
+  overflow: auto;
+
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #fffdfa 0%,
+    #f2ede5 64%,
+    #e8dfd3 100%
+  );
+
+  text-align: center;
+}
+
+.intro-inner {
+  width: min(100%, 400px);
+  padding: 20px 0;
+}
+
+.intro h1 {
+  margin: 20px 0 14px;
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(35px, 10vw, 48px);
+
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+}
+
+.intro h1 em {
+  color: var(--accent);
+}
+
+.intro .date {
+  color: var(--muted);
+
+  font-family: Georgia, serif;
+  font-size: 13px;
+
+  letter-spacing: 3px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.envelope {
+  position: relative;
+
+  display: block;
+
+  width: 88%;
+  max-width: 310px;
+
+  aspect-ratio: 1.64;
+
+  margin: 88px auto 28px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  perspective: 1100px;
+  transform-style: preserve-3d;
+
+  transition: transform 0.35s ease;
+}
+
+.envelope:disabled {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .envelope:not(:disabled):hover {
+    transform: translateY(-4px);
+  }
+}
+
+.envelope > span {
+  position: absolute;
+  display: block;
+}
+
+.envelope .back {
+  inset: 0;
+
+  border-radius: 3px;
+
+  background: #d6c6af;
+
+  box-shadow:
+    0 20px 35px #49372124,
+    0 3px 8px #49372118;
+}
+
+.envelope .letter {
+  z-index: 1;
+
+  top: 5%;
+  left: 6%;
+
+  width: 88%;
+  height: 90%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  border: 1px solid #d5c6b3;
+
+  outline: 1px solid #c9b99f;
+  outline-offset: -9px;
+
+  background: repeating-linear-gradient(
+    0deg,
+    #fffdfa 0px,
+    #fffdfa 3px,
+    #fcf9f4 4px
+  );
+
+  box-shadow: 0 0 8px #0000000c;
+
+  transition: transform 0.9s 0.48s cubic-bezier(0.22, 0.75, 0.22, 1);
+}
+
+.envelope .letter em {
+  font-family: Georgia, serif;
+  font-size: clamp(17px, 5vw, 23px);
+  color: var(--accent);
+}
+
+.envelope .letter small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.envelope .front {
+  z-index: 2;
+
+  inset: 0;
+
+  background: linear-gradient(135deg, #f6efe3, #dfd0ba);
+
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope .bottom {
+  z-index: 3;
+
+  inset: 0;
+
+  background: linear-gradient(20deg, #e6d9c6, #f8f2e8);
+
+  clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+}
+
+.envelope .flap {
+  z-index: 5;
+
+  inset: 0;
+
+  background: linear-gradient(175deg, #fbf6ed, #e8dac5);
+
+  clip-path: polygon(0 0, 100% 0, 50% 63%);
+
+  transform-origin: top;
+
+  transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+
+  filter: drop-shadow(0 2px 2px #58422622);
+}
+
+.envelope .seam {
+  z-index: 4;
+
+  top: 0;
+
+  width: 58%;
+  height: 1px;
+
+  background: #a28b6c33;
+
+  pointer-events: none;
+}
+
+.envelope .seam-left {
+  left: 0;
+
+  transform-origin: left;
+  transform: rotate(31deg);
+}
+
+.envelope .seam-right {
+  right: 0;
+
+  transform-origin: right;
+  transform: rotate(-31deg);
+}
+
+.envelope .seal {
+  z-index: 6;
+
+  left: 50%;
+  top: 57%;
+
+  width: 53px;
+  height: 53px;
+
+  display: grid;
+  place-items: center;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 46% 52% 48% 50%;
+
+  background: radial-gradient(circle at 32% 24%, #dfc9a6, #b39670 55%, #896b49);
+
+  box-shadow:
+    0 4px 8px #49372140,
+    inset 0 0 0 3px #d7bc94,
+    inset 0 0 0 5px #a88a64;
+
+  color: #fff8e9;
+
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+
+  text-shadow: 0 1px 2px #715336;
+}
+
+.intro-hint {
+  color: var(--muted);
+
+  font-size: 13px;
+
+  letter-spacing: 0.3px;
+}
+
+.intro-message {
+  margin: 32px 0 22px;
+
+  color: var(--accent);
+
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+}
+
+.skip-button {
+  min-height: 36px;
+}

@@ -1,0 +1,623 @@
+/* ========================================
+   07. Music Button
+======================================== */
+
+.music-bar {
+  position: sticky;
+
+  top: max(14px, env(safe-area-inset-top));
+
+  z-index: 20;
+
+  height: 0;
+
+  display: flex;
+  justify-content: flex-end;
+
+  padding: 0 17px;
+
+  pointer-events: none;
+}
+
+.music-button {
+  position: relative;
+
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 11px;
+
+  border: 1px solid #e6dfd5;
+
+  border-radius: 50%;
+
+  background: #fdfbf8ed;
+
+  color: var(--accent);
+
+  box-shadow: 0 3px 12px #352a1e10;
+
+  pointer-events: auto;
+}
+
+.music-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.music-off {
+  position: absolute;
+
+  width: 24px;
+  height: 1px;
+
+  background: var(--accent);
+
+  transform: rotate(-45deg);
+}
+
+.music-button.playing svg {
+  animation: music-motion 2.4s ease-in-out infinite;
+}
+
+@keyframes music-motion {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+/* ========================================
+   08. Hero
+======================================== */
+
+.page .hero {
+  padding: 46px 22px 48px;
+}
+
+.hero h1 {
+  margin: 22px 0 30px;
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(34px, 10vw, 47px);
+
+  letter-spacing: -1.8px;
+  line-height: 1.1;
+}
+
+.hero h1 em {
+  color: var(--accent);
+}
+
+.hero img,
+.hero .placeholder {
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  object-fit: cover;
+}
+
+.hero .hero-names {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 13px;
+
+  margin-top: 26px;
+
+  font-size: 25px;
+}
+
+.hero-names span {
+  color: var(--accent);
+
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+}
+
+.hero-info {
+  border-top: 1px solid var(--line);
+
+  padding-top: 18px;
+  margin: 20px 10px 0;
+}
+
+.hero-info p {
+  margin-bottom: 8px;
+
+  font-size: 15px;
+  line-height: 2;
+
+  word-break: keep-all;
+}
+
+.quick-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 44px;
+
+  border-bottom: 1px solid var(--line);
+
+  color: var(--accent);
+
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.scroll-indicator {
+  margin-top: 25px;
+
+  color: var(--gold);
+
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+/* ========================================
+   09. Invitation
+======================================== */
+
+.floral-symbol {
+  margin: -8px 0 28px;
+
+  color: var(--gold);
+
+  font-family: Georgia, serif;
+  font-size: 45px;
+
+  transform: rotate(-12deg);
+}
+
+.greeting {
+  color: var(--ink);
+
+  font-size: 15px;
+  line-height: 2.15;
+
+  word-break: keep-all;
+}
+
+.greeting-space {
+  height: 24px;
+}
+
+.parents {
+  margin: 38px 0 26px;
+}
+
+.parents p {
+  font-size: 14px;
+
+  line-height: 2.2;
+}
+
+.parents small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.parents strong {
+  font-weight: 600;
+}
+
+/* ========================================
+   10. Calendar
+======================================== */
+
+.calendar-date {
+  color: var(--ink);
+
+  font-family: Georgia, serif;
+  font-size: 31px;
+
+  letter-spacing: -0.7px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-time {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.calendar {
+  display: grid;
+
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+
+  gap: 4px;
+
+  max-width: 340px;
+
+  margin: 30px auto;
+}
+
+.calendar span {
+  display: grid;
+  place-items: center;
+
+  aspect-ratio: 1;
+
+  max-height: 43px;
+
+  font-size: 13px;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar .weekday {
+  margin-bottom: 5px;
+
+  border-bottom: 1px solid var(--line);
+
+  font-size: 12px;
+}
+
+.calendar .sunday {
+  color: #ad655e;
+}
+
+.calendar .saturday {
+  color: #657f98;
+}
+
+.calendar .chosen {
+  border-radius: 50%;
+
+  background: var(--accent);
+
+  color: white;
+}
+
+.dday {
+  padding-top: 25px;
+
+  border-top: 1px solid var(--line);
+}
+
+.dday p {
+  color: var(--muted);
+
+  font-size: 14px;
+}
+
+.dday strong {
+  display: block;
+
+  margin-top: 15px;
+
+  color: var(--accent);
+
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 400;
+}
+
+/* ========================================
+   12. Location
+======================================== */
+
+#location {
+  scroll-margin-top: 15px;
+}
+
+.venue strong {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.venue p {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.address {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin: 14px 0 24px;
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.map-placeholder {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  height: 220px;
+
+  overflow: hidden;
+
+  background:
+    repeating-linear-gradient(
+      35deg,
+      transparent 0 40px,
+      #ffffffb0 40px 49px,
+      transparent 49px 80px
+    ),
+    repeating-linear-gradient(
+      -40deg,
+      transparent 0 35px,
+      #ffffff 35px 43px,
+      transparent 43px 80px
+    ),
+    #e3e6dc;
+
+  color: var(--muted);
+}
+
+.map-pin {
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--accent);
+  color: white;
+
+  font-size: 23px;
+}
+
+.map-placeholder strong {
+  padding: 7px 12px;
+
+  border-radius: 3px;
+
+  background: var(--paper);
+
+  font-size: 12px;
+}
+
+.map-placeholder small {
+  font-size: 11px;
+}
+
+.map-actions {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 6px;
+
+  margin-top: 10px;
+}
+
+.map-actions button {
+  min-height: 44px;
+
+  padding: 8px 3px;
+
+  border: 1px solid var(--line);
+  border-radius: 4px;
+
+  background: transparent;
+
+  font-size: 12px;
+}
+
+.travel {
+  margin-top: 32px;
+
+  border-top: 1px solid var(--line);
+
+  text-align: left;
+}
+
+.travel-item {
+  padding: 20px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.travel-item strong {
+  font-size: 14px;
+}
+
+.travel-item p {
+  margin-top: 8px;
+
+  color: var(--muted);
+
+  font-size: 14px;
+  line-height: 1.9;
+
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+/* ========================================
+   13. Accounts
+======================================== */
+
+.account-greeting {
+  margin-bottom: 30px;
+
+  color: var(--muted);
+
+  font-size: 14px;
+
+  word-break: keep-all;
+}
+
+.account-group {
+  margin-bottom: 10px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--line);
+  border-radius: 4px;
+
+  background: var(--paper);
+
+  text-align: left;
+}
+
+.account-group summary {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  min-height: 54px;
+
+  padding: 15px 20px;
+
+  font-size: 14px;
+
+  cursor: pointer;
+  list-style: none;
+}
+
+.account-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.chevron {
+  color: var(--accent);
+
+  font-size: 18px;
+
+  transition: transform 0.2s;
+}
+
+.account-group[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.account-content {
+  padding: 0 18px;
+
+  border-top: 1px solid var(--line);
+}
+
+.account-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 20px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.account-row:last-child {
+  border-bottom: 0;
+}
+
+.account-info {
+  min-width: 0;
+}
+
+.account-info small {
+  color: var(--muted);
+
+  font-size: 12px;
+}
+
+.account-info p {
+  margin-top: 5px;
+
+  font-size: 13px;
+}
+
+.account-info .account-number {
+  font-size: 14px;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   14. Footer
+======================================== */
+
+.page footer {
+  padding-bottom: 48px;
+}
+
+footer > img {
+  margin-bottom: 36px;
+
+  aspect-ratio: 4 / 3;
+
+  object-fit: cover;
+}
+
+.page footer h2 {
+  margin-bottom: 10px;
+
+  color: var(--accent);
+
+  font-family: Georgia, serif;
+  font-style: italic;
+
+  font-size: 42px;
+  font-weight: 400;
+}
+
+.ending-message {
+  margin: 30px 0;
+
+  font-size: 15px;
+}
+
+footer .outline-button {
+  margin-top: 10px;
+}
+
+.copyright {
+  display: block;
+
+  margin: 38px 0 14px;
+
+  color: var(--accent);
+
+  font-family: Georgia, serif;
+  font-size: 10px;
+
+  letter-spacing: 2px;
+}
+
+.restart-button {
+  min-height: 36px;
+}

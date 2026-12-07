@@ -1,0 +1,322 @@
+/* ========================================
+   01. Global
+======================================== */
+
+:root {
+  --paper: #fdfbf8;
+  --tinted: #f3eee7;
+  --ink: #302d29;
+  --muted: #756d64;
+  --accent: #80694f;
+  --gold: #b3a088;
+  --line: #e4dcd1;
+
+  --serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+
+  --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  font-family: var(--sans);
+
+  color: var(--ink);
+  background: #e8e5e0;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+em {
+  font-weight: 400;
+}
+
+/* ========================================
+   02. Page Layout
+======================================== */
+
+.page {
+  position: relative;
+
+  width: 100%;
+  max-width: 480px;
+
+  margin: 0 auto;
+
+  background: var(--paper);
+
+  box-shadow: 0 0 70px #4437260b;
+
+  outline: none;
+}
+
+.page section,
+.page footer {
+  padding: 76px 28px;
+  text-align: center;
+}
+
+.page h2 {
+  font-size: 23px;
+  letter-spacing: -0.7px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.page[inert] {
+  pointer-events: none;
+}
+
+.tinted {
+  background: var(--tinted);
+}
+
+.eyebrow {
+  color: var(--accent);
+
+  font-family: Georgia, serif;
+  font-size: 10px;
+  font-weight: 500;
+
+  letter-spacing: 3.2px;
+}
+
+.sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ========================================
+   03. Common Components
+======================================== */
+
+.section-heading {
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  margin-top: 13px;
+}
+
+.heading-line {
+  width: 25px;
+  height: 1px;
+
+  margin: 22px auto 0;
+
+  background: var(--gold);
+}
+
+.outline-button,
+.primary-button {
+  min-height: 46px;
+
+  padding: 12px 26px;
+
+  border-radius: 4px;
+
+  font-size: 14px;
+
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+
+.outline-button {
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.outline-button:active {
+  background: var(--tinted);
+}
+
+.primary-button {
+  width: 100%;
+
+  border: 1px solid var(--ink);
+
+  background: var(--ink);
+  color: white;
+}
+
+.primary-button:active {
+  opacity: 0.8;
+}
+
+.small-button {
+  min-height: 36px;
+
+  padding: 7px 12px;
+
+  border: 1px solid var(--line);
+  border-radius: 4px;
+
+  background: var(--paper);
+
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.plain {
+  border: 0;
+  background: transparent;
+
+  color: var(--muted);
+
+  font-size: 12px;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* ========================================
+   04. Photo Placeholder
+======================================== */
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+  aspect-ratio: 3 / 4;
+
+  background: radial-gradient(
+    ellipse at 30% 20%,
+    #f3eee6,
+    #dfd5c7 70%,
+    #d1c4b4
+  );
+
+  color: #75634f;
+
+  font-family: Georgia, serif;
+  font-size: 10px;
+
+  letter-spacing: 2px;
+
+  user-select: none;
+}
+
+.placeholder-icon {
+  font-size: 30px;
+  font-weight: 300;
+}
+
+/* ========================================
+   18. Toast Message
+======================================== */
+
+.toast {
+  position: fixed;
+
+  left: 50%;
+  bottom: max(32px, env(safe-area-inset-bottom));
+
+  z-index: 300;
+
+  width: max-content;
+  max-width: calc(100% - 40px);
+
+  padding: 13px 22px;
+
+  border-radius: 24px;
+
+  background: #302d29ed;
+  color: white;
+
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+
+  opacity: 0;
+
+  transform: translate(-50%, 12px);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+
+.toast.visible {
+  opacity: 1;
+
+  transform: translate(-50%, 0);
+}
