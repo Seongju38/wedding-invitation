@@ -3,6 +3,7 @@ import { wedding as w } from "../../config/wedding";
 import type { CopyHandler } from "../../types/wedding";
 
 import Heading from "../common/Heading";
+import KakaoMap from "../common/KakaoMap";
 
 interface LocationProps {
   onCopy: CopyHandler;
@@ -14,10 +15,14 @@ export default function Location({ onCopy, onNotify }: LocationProps) {
     <section id="location" className="scroll-reveal">
       <Heading en="LOCATION">오시는 길</Heading>
 
+      {/* 예식장 정보 */}
+
       <div className="venue">
         <strong>{w.venue}</strong>
         <p>{w.hall}</p>
       </div>
+
+      {/* 주소 및 복사 */}
 
       <div className="address">
         <span>{w.address}</span>
@@ -31,11 +36,16 @@ export default function Location({ onCopy, onNotify }: LocationProps) {
         </button>
       </div>
 
-      <div className="map-placeholder">
-        <span className="map-pin">◎</span>
-        <strong>{w.venue}</strong>
-        <small>지도 연동 예정</small>
-      </div>
+      {/* 카카오맵 */}
+
+      <KakaoMap
+        latitude={w.location.latitude}
+        longitude={w.location.longitude}
+        level={w.location.level}
+        title={w.venue}
+      />
+
+      {/* 내비게이션 - v0.4.2 예정 */}
 
       <div className="map-actions">
         {["네이버지도", "카카오맵", "티맵"].map((name) => (
@@ -44,6 +54,8 @@ export default function Location({ onCopy, onNotify }: LocationProps) {
           </button>
         ))}
       </div>
+
+      {/* 교통 안내 */}
 
       <div className="travel">
         <div className="travel-item">

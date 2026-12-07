@@ -345,69 +345,6 @@
   font-size: 13px;
 }
 
-.map-placeholder {
-  position: relative;
-
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-
-  height: 220px;
-
-  overflow: hidden;
-
-  background:
-    repeating-linear-gradient(
-      35deg,
-      transparent 0 40px,
-      #ffffffb0 40px 49px,
-      transparent 49px 80px
-    ),
-    repeating-linear-gradient(
-      -40deg,
-      transparent 0 35px,
-      #ffffff 35px 43px,
-      transparent 43px 80px
-    ),
-    #e3e6dc;
-
-  color: var(--muted);
-}
-
-.map-pin {
-  width: 40px;
-  height: 40px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 50%;
-
-  background: var(--accent);
-  color: white;
-
-  font-size: 23px;
-}
-
-.map-placeholder strong {
-  padding: 7px 12px;
-
-  border-radius: 3px;
-
-  background: var(--paper);
-
-  font-size: 12px;
-}
-
-.map-placeholder small {
-  font-size: 11px;
-}
-
 .map-actions {
   display: grid;
 

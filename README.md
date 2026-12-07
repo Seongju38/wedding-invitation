@@ -8,7 +8,7 @@ React와 TypeScript를 기반으로 제작하는 모바일 청첩장 웹 애플�
 모던 클래식(Modern Classic) 디자인을 기반으로
 깔끔하고 고급스러운 사용자 인터페이스와 모바일 환경에 최적화된 사용자 경험을 제공합니다.
 
-![Version](https://img.shields.io/badge/version-v0.3.3-B3A088)
+![Version](https://img.shields.io/badge/version-v0.4.1-B3A088)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
@@ -98,9 +98,17 @@ React와 TypeScript를 기반으로 제작하는 모바일 청첩장 웹 애플�
 
 - 예식장 이름 및 주소 표시
 - 주소 복사
+- Kakao Maps JavaScript API 연동
+- 위도 및 경도 기반 지도 생성
+- 예식장 위치 마커 표시
+- CustomOverlay를 활용한 예식장 이름 표시
+- 지도 확대 및 축소
+- 예식장 중심 위치 복원
+- SDK 중복 로딩 방지
+- 지도 로딩 및 오류 상태 처리
+- 지도 로딩 실패 시 재시도
 - 대중교통 및 주차 안내
-- 지도 영역 Placeholder 제공
-- 지도 및 내비게이션 서비스 연동 예정
+- 내비게이션 서비스 연동 예정
 
 ### Account Information
 
@@ -378,6 +386,43 @@ npm run preview
 src/config/wedding.ts
 ```
 
+### Kakao Maps API
+
+카카오맵 JavaScript SDK를 사용하여
+예식장 위치를 지도에 표시합니다.
+
+카카오디벨로퍼스에서 애플리케이션을 생성하고
+카카오맵 API 활성화 및 JavaScript SDK 도메인을 설정합니다.
+
+프로젝트 루트에 `.env.local` 파일을 생성합니다.
+
+```env
+VITE_KAKAO_MAP_KEY=YOUR_JAVASCRIPT_KEY
+```
+
+개발 환경의 SDK 허용 도메인은 다음과 같습니다.
+
+```text
+http://localhost:5173
+```
+
+예식장 좌표는 `src/config/wedding.ts`에서 관리합니다.
+
+```typescript
+location: {
+  latitude: 37.5665,
+  longitude: 126.9780,
+  level: 4,
+},
+```
+
+위 좌표는 개발용 예시이며 실제 예식장 좌표로 변경해야 합니다.
+
+환경변수 변경 후에는 Vite 개발 서버를 재시작해야 합니다.
+
+VITE\_ 환경변수는 클라이언트에 노출되므로
+서버용 비밀키를 입력하지 않습니다.
+
 ### Basic Wedding Information
 
 ```typescript
@@ -561,13 +606,14 @@ Modern Classic
 
 ## 10. Version History
 
-| Version | Description                                  |
-| ------- | -------------------------------------------- |
-| v0.1    | 초기 프로젝트 구축 및 기본 청첩장 기능 구현  |
-| v0.2    | 모던 클래식 디자인 및 봉투 애니메이션 개선   |
-| v0.3.1  | 스크롤 애니메이션 및 갤러리 스와이프 구현    |
-| v0.3.2  | 배경 음악, 연락처 팝업, Toast 및 접근성 개선 |
-| v0.3.3  | 컴포넌트, Custom Hook, 유틸리티 및 CSS 분리  |
+| Version | Description                                                |
+| ------- | ---------------------------------------------------------- |
+| v0.1    | 초기 프로젝트 구축 및 기본 청첩장 기능 구현                |
+| v0.2    | 모던 클래식 디자인 및 봉투 애니메이션 개선                 |
+| v0.3.1  | 스크롤 애니메이션 및 갤러리 스와이프 구현                  |
+| v0.3.2  | 배경 음악, 연락처 팝업, Toast 및 접근성 개선               |
+| v0.3.3  | 컴포넌트, Custom Hook, 유틸리티 및 CSS 분리                |
+| v0.4.1  | 카카오맵 SDK 연동, 예식장 마커 및 지도 제어, 환경변수 설정 |
 
 ---
 
@@ -607,14 +653,14 @@ Modern Classic
 
 ### v0.4 - External API Integration
 
-- [ ] Kakao Maps JavaScript API 연동
-- [ ] 예식장 지도 및 마커 표시
+- [x] Kakao Maps JavaScript API 연동
+- [x] 예식장 지도 및 마커 표시
+- [x] 환경변수 관리
+- [x] SDK 로딩 및 오류 처리
+- [x] 실제 API 키를 이용한 지도 테스트
 - [ ] 네이버지도 연결
 - [ ] 카카오맵 연결
 - [ ] TMAP 연결
-- [ ] Kakao JavaScript SDK 연동
-- [ ] 카카오톡 공유 메시지 구성
-- [ ] 환경변수 관리
 
 ### v0.5 - Wedding Contents
 

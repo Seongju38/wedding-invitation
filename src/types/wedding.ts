@@ -27,6 +27,8 @@ export interface WeddingConfig {
   hall: string;
   address: string;
 
+  location: WeddingLocation;
+
   groomParents: string[];
   brideParents: string[];
 
@@ -53,4 +55,10 @@ export interface WeddingConfig {
     bus: string;
     parking: string;
   };
+}
+
+export interface WeddingLocation {
+  latitude: number;
+  longitude: number;
+  level: number;
 }

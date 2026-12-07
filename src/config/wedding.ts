@@ -13,6 +13,12 @@ export const wedding: WeddingConfig = {
   hall: "3층 그랜드홀",
   address: "예식장 주소 입력 예정",
 
+  location: {
+    latitude: 37.5665,
+    longitude: 126.978,
+    level: 4,
+  },
+
   groomParents: ["김○○", "박○○"],
   brideParents: ["이○○", "최○○"],
 
