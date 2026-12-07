@@ -345,29 +345,6 @@
   font-size: 13px;
 }
 
-.map-actions {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 6px;
-
-  margin-top: 10px;
-}
-
-.map-actions button {
-  min-height: 44px;
-
-  padding: 8px 3px;
-
-  border: 1px solid var(--line);
-  border-radius: 4px;
-
-  background: transparent;
-
-  font-size: 12px;
-}
-
 .travel {
   margin-top: 32px;
 

@@ -4,6 +4,7 @@ import type { CopyHandler } from "../../types/wedding";
 
 import Heading from "../common/Heading";
 import KakaoMap from "../common/KakaoMap";
+import NavigationButtons from "../common/NavigationButtons";
 
 interface LocationProps {
   onCopy: CopyHandler;
@@ -45,15 +46,17 @@ export default function Location({ onCopy, onNotify }: LocationProps) {
         title={w.venue}
       />
 
-      {/* 내비게이션 - v0.4.2 예정 */}
+      {/* 내비게이션 */}
 
-      <div className="map-actions">
-        {["네이버지도", "카카오맵", "티맵"].map((name) => (
-          <button key={name} onClick={() => onNotify("지도 연동 예정입니다.")}>
-            {name}
-          </button>
-        ))}
-      </div>
+      <NavigationButtons
+        destination={{
+          name: w.venue,
+          address: w.address,
+          latitude: w.location.latitude,
+          longitude: w.location.longitude,
+        }}
+        onNotify={onNotify}
+      />
 
       {/* 교통 안내 */}
 

@@ -10,6 +10,7 @@ import "./styles/sections.css";
 import "./styles/gallery.css";
 import "./styles/modal.css";
 import "./styles/map.css";
+import "./styles/navigation.css";
 import "./styles/animations.css";
 
 createRoot(document.getElementById("root")!).render(

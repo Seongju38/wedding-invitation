@@ -8,7 +8,7 @@ React와 TypeScript를 기반으로 제작하는 모바일 청첩장 웹 애플�
 모던 클래식(Modern Classic) 디자인을 기반으로
 깔끔하고 고급스러운 사용자 인터페이스와 모바일 환경에 최적화된 사용자 경험을 제공합니다.
 
-![Version](https://img.shields.io/badge/version-v0.4.1-B3A088)
+![Version](https://img.shields.io/badge/version-v0.4.2-B3A088)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
@@ -108,7 +108,19 @@ React와 TypeScript를 기반으로 제작하는 모바일 청첩장 웹 애플�
 - 지도 로딩 및 오류 상태 처리
 - 지도 로딩 실패 시 재시도
 - 대중교통 및 주차 안내
-- 내비게이션 서비스 연동 예정
+
+### Navigation
+
+- 네이버지도 길찾기 앱 연결
+- 카카오맵 공식 길찾기 URL 연결
+- TMAP URL Scheme 기반 앱 연결
+- 접속 기기별 연결 방식 구분
+- URLSearchParams 기반 목적지 정보 인코딩
+- 위도 및 경도 유효성 검사
+- visibilitychange 기반 앱 실행 상태 추정
+- 앱 연결 실패 시 대체 안내 표시
+- 웹 지도 및 앱 설치 페이지 연결
+- 모바일 반응형 내비게이션 버튼
 
 ### Account Information
 
@@ -181,7 +193,8 @@ wedding-invitation/
 │   │   ├── common/
 │   │   │   ├── Heading.tsx
 │   │   │   ├── Photo.tsx
-│   │   │   └── Toast.tsx
+│   │   │   ├── Toast.tsx
+|   |   |   └── NavigationButtons.tsx
 │   │   │
 │   │   ├── sections/
 │   │   │   ├── Hero.tsx
@@ -204,17 +217,20 @@ wedding-invitation/
 │   │   ├── useSwipe.ts
 │   │   ├── useScrollLock.ts
 │   │   ├── useModal.ts
-│   │   └── useToast.ts
-│   │
+│   │   ├── useToast.ts
+│   │   └── useNavigation.ts
+|   |
 │   ├── utils/
 │   │   ├── date.ts
-│   │   └── clipboard.ts
-│   │
+│   │   ├── clipboard.ts
+│   │   └── navigation.ts
+|   |
 │   ├── config/
 │   │   └── wedding.ts
 │   │
 │   ├── types/
-│   │   └── wedding.ts
+│   │   ├── wedding.ts
+|   |   └── navigation.ts
 │   │
 │   ├── styles/
 │   │   ├── global.css
@@ -222,7 +238,8 @@ wedding-invitation/
 │   │   ├── sections.css
 │   │   ├── gallery.css
 │   │   ├── modal.css
-│   │   └── animations.css
+│   │   ├── animations.css
+|   |   └── navigation.css
 │   │
 │   ├── App.tsx
 │   └── main.tsx
@@ -291,13 +308,14 @@ React Hooks를 활용하여 필요한 상태를 관리합니다.
 
 ## 6. Custom Hooks
 
-| Hook            | Description                               |
-| --------------- | ----------------------------------------- |
-| useScrollReveal | 화면 진입 시 콘텐츠 등장 애니메이션 제어  |
-| useSwipe        | 터치 좌표를 기반으로 좌우 스와이프 감지   |
-| useScrollLock   | 인트로 및 팝업 활성화 시 배경 스크롤 차단 |
-| useModal        | 팝업 키보드 이벤트 및 포커스 관리         |
-| useToast        | 토스트 메시지 표시 및 자동 종료 처리      |
+| Hook            | Description                                 |
+| --------------- | ------------------------------------------- |
+| useScrollReveal | 화면 진입 시 콘텐츠 등장 애니메이션 제어    |
+| useSwipe        | 터치 좌표를 기반으로 좌우 스와이프 감지     |
+| useScrollLock   | 인트로 및 팝업 활성화 시 배경 스크롤 차단   |
+| useModal        | 팝업 키보드 이벤트 및 포커스 관리           |
+| useToast        | 토스트 메시지 표시 및 자동 종료 처리        |
+| useNavigation   | 지도 앱 실행 및 기기별 연결, 대체 링크 관리 |
 
 ### 설계 목적
 
@@ -614,6 +632,7 @@ Modern Classic
 | v0.3.2  | 배경 음악, 연락처 팝업, Toast 및 접근성 개선               |
 | v0.3.3  | 컴포넌트, Custom Hook, 유틸리티 및 CSS 분리                |
 | v0.4.1  | 카카오맵 SDK 연동, 예식장 마커 및 지도 제어, 환경변수 설정 |
+| v0.4.2  | 네이버지도, 카카오맵, 티맵 연결 및 앱 실행 예외 처리       |
 
 ---
 
@@ -658,9 +677,14 @@ Modern Classic
 - [x] 환경변수 관리
 - [x] SDK 로딩 및 오류 처리
 - [x] 실제 API 키를 이용한 지도 테스트
-- [ ] 네이버지도 연결
-- [ ] 카카오맵 연결
-- [ ] TMAP 연결
+- [x] 네이버지도 연결
+- [x] 카카오맵 연결
+- [x] TMAP 연결
+- [x] 접속 기기별 지도 연결 처리
+- [x] 앱 실행 실패 시 대체 연결 처리
+- [ ] 실제 모바일 기기 내비게이션 테스트
+- [ ] Kakao JavaScript SDK 연동
+- [ ] 카카오톡 공유 메시지 구성
 
 ### v0.5 - Wedding Contents
 
@@ -766,6 +790,20 @@ HTTPS 또는 localhost 환경에서 주로 사용됩니다.
 
 대체 복사 기능을 지원하지만,
 일부 모바일 브라우저에서는 복사가 제한될 수 있습니다.
+
+### 지도 앱이 실행되지 않는 경우
+
+- 해당 지도 앱이 설치되어 있는지 확인
+- 최신 버전의 지도 앱을 사용하는지 확인
+- 브라우저의 외부 앱 실행 제한 여부 확인
+- 목적지 이름 및 위도, 경도 확인
+- 대체 웹 지도 링크 이용
+- 카카오톡 인앱 브라우저에서 실행되지 않는 경우
+  외부 브라우저로 다시 접속
+
+웹 환경에서는 앱 설치 여부를 정확하게
+확인할 수 없으므로 앱 실행 상태를 추정하고
+대체 연결 방법을 제공합니다.
 
 ---
 
