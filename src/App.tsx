@@ -289,6 +289,7 @@ export default function App() {
           onShare={shareInvitation}
           onCopy={handleCopy}
           onReset={resetEnvelope}
+          onNotify={showToast}
         />
       </main>
 

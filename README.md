@@ -8,7 +8,7 @@ React와 TypeScript를 기반으로 제작하는 모바일 청첩장 웹 애플�
 모던 클래식(Modern Classic) 디자인을 기반으로
 깔끔하고 고급스러운 사용자 인터페이스와 모바일 환경에 최적화된 사용자 경험을 제공합니다.
 
-![Version](https://img.shields.io/badge/version-v0.4.2-B3A088)
+![Version](https://img.shields.io/badge/version-v0.4.3-B3A088)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
@@ -132,10 +132,20 @@ React와 TypeScript를 기반으로 제작하는 모바일 청첩장 웹 애플�
 
 ### Share Invitation
 
-- Web Share API를 활용한 기본 공유 기능
+### Share Invitation
+
+- Kakao JavaScript SDK를 활용한 카카오톡 공유
+- 기본 Feed 템플릿 기반 공유 메시지 구성
+- 예식 정보 기반 공유 제목 및 설명 자동 생성
+- 공유 전용 이미지 설정
+- 모바일 및 PC 웹 링크 설정
+- SDK 중복 로딩 및 중복 초기화 방지
+- SRI 기반 외부 SDK 무결성 검증
+- SDK 로딩 상태 및 오류 처리
+- 공개 HTTPS 공유 URL 설정
+- Web Share API를 활용한 일반 공유
 - 공유 기능 미지원 환경에서 링크 복사
 - 청첩장 URL 복사
-- 카카오톡 전용 공유 기능 연동 예정
 
 ### User Experience & Accessibility
 
@@ -165,6 +175,9 @@ React와 TypeScript를 기반으로 제작하는 모바일 청첩장 웹 애플�
 | Storage          | Session Storage                            |
 | Version Control  | Git, GitHub                                |
 | IDE              | Visual Studio Code                         |
+| Map              | Kakao Maps JavaScript SDK                  |
+| Share            | Kakao JavaScript SDK 2.8.5                 |
+| Security         | Subresource Integrity (SRI)                |
 
 ### Planned Technologies
 
@@ -308,14 +321,15 @@ React Hooks를 활용하여 필요한 상태를 관리합니다.
 
 ## 6. Custom Hooks
 
-| Hook            | Description                                 |
-| --------------- | ------------------------------------------- |
-| useScrollReveal | 화면 진입 시 콘텐츠 등장 애니메이션 제어    |
-| useSwipe        | 터치 좌표를 기반으로 좌우 스와이프 감지     |
-| useScrollLock   | 인트로 및 팝업 활성화 시 배경 스크롤 차단   |
-| useModal        | 팝업 키보드 이벤트 및 포커스 관리           |
-| useToast        | 토스트 메시지 표시 및 자동 종료 처리        |
-| useNavigation   | 지도 앱 실행 및 기기별 연결, 대체 링크 관리 |
+| Hook            | Description                                     |
+| --------------- | ----------------------------------------------- |
+| useScrollReveal | 화면 진입 시 콘텐츠 등장 애니메이션 제어        |
+| useSwipe        | 터치 좌표를 기반으로 좌우 스와이프 감지         |
+| useScrollLock   | 인트로 및 팝업 활성화 시 배경 스크롤 차단       |
+| useModal        | 팝업 키보드 이벤트 및 포커스 관리               |
+| useToast        | 토스트 메시지 표시 및 자동 종료 처리            |
+| useNavigation   | 지도 앱 실행 및 기기별 연결, 대체 링크 관리     |
+| useKakaoShare   | 카카오 SDK 초기화 상태 및 공유 메시지 실행 관리 |
 
 ### 설계 목적
 
@@ -403,43 +417,6 @@ npm run preview
 ```text
 src/config/wedding.ts
 ```
-
-### Kakao Maps API
-
-카카오맵 JavaScript SDK를 사용하여
-예식장 위치를 지도에 표시합니다.
-
-카카오디벨로퍼스에서 애플리케이션을 생성하고
-카카오맵 API 활성화 및 JavaScript SDK 도메인을 설정합니다.
-
-프로젝트 루트에 `.env.local` 파일을 생성합니다.
-
-```env
-VITE_KAKAO_MAP_KEY=YOUR_JAVASCRIPT_KEY
-```
-
-개발 환경의 SDK 허용 도메인은 다음과 같습니다.
-
-```text
-http://localhost:5173
-```
-
-예식장 좌표는 `src/config/wedding.ts`에서 관리합니다.
-
-```typescript
-location: {
-  latitude: 37.5665,
-  longitude: 126.9780,
-  level: 4,
-},
-```
-
-위 좌표는 개발용 예시이며 실제 예식장 좌표로 변경해야 합니다.
-
-환경변수 변경 후에는 Vite 개발 서버를 재시작해야 합니다.
-
-VITE\_ 환경변수는 클라이언트에 노출되므로
-서버용 비밀키를 입력하지 않습니다.
 
 ### Basic Wedding Information
 
@@ -567,6 +544,87 @@ accounts: {
 
 실제 전화번호와 계좌번호는 공개 저장소에 커밋하지 않도록 주의합니다.
 
+### Kakao Maps API
+
+카카오맵 JavaScript SDK를 사용하여
+예식장 위치를 지도에 표시합니다.
+
+카카오디벨로퍼스에서 애플리케이션을 생성하고
+카카오맵 API 활성화 및 JavaScript SDK 도메인을 설정합니다.
+
+프로젝트 루트에 `.env.local` 파일을 생성합니다.
+
+```env
+VITE_KAKAO_MAP_KEY=YOUR_JAVASCRIPT_KEY
+```
+
+개발 환경의 SDK 허용 도메인은 다음과 같습니다.
+
+```text
+http://localhost:5173
+```
+
+예식장 좌표는 `src/config/wedding.ts`에서 관리합니다.
+
+```typescript
+location: {
+  latitude: 37.5665,
+  longitude: 126.9780,
+  level: 4,
+},
+```
+
+위 좌표는 개발용 예시이며 실제 예식장 좌표로 변경해야 합니다.
+
+환경변수 변경 후에는 Vite 개발 서버를 재시작해야 합니다.
+
+VITE\_ 환경변수는 클라이언트에 노출되므로
+서버용 비밀키를 입력하지 않습니다.
+
+### Kakao Talk Share
+
+카카오 JavaScript SDK를 활용하여
+카카오톡 공유 메시지를 구성합니다.
+
+프로젝트 루트의 `.env.local` 파일에
+다음 환경변수를 설정합니다.
+
+```env
+VITE_KAKAO_SHARE_KEY=YOUR_JAVASCRIPT_KEY
+VITE_SITE_URL=
+```
+
+실제 공유 테스트를 위해서는 외부에서 접근 가능한
+HTTPS 주소를 VITE_SITE_URL에 설정해야 합니다.
+
+카카오디벨로퍼스에서 다음 설정을 확인합니다.
+
+- JavaScript SDK 허용 도메인
+- 제품 링크 관리의 웹 도메인
+
+공유 메시지는 `src/config/wedding.ts`의
+share 속성에서 관리합니다.
+
+```typescript
+share: {
+  title: '',
+  description: '',
+  image: '/photos/share.jpg',
+  imageWidth: 1200,
+  imageHeight: 900,
+  buttonTitle: '청첩장 보기',
+},
+```
+
+제목과 설명이 비어 있는 경우
+기존 예식 정보를 이용해 자동 생성합니다.
+
+공유 이미지는 외부에서 접근 가능한
+HTTPS 이미지 URL이어야 합니다.
+
+현재 SDK 버전은 2.8.5이며
+버전 변경 시 SRI 해시도 함께 변경해야 합니다.
+
 ---
 
 ## 9. Design System
@@ -624,15 +682,16 @@ Modern Classic
 
 ## 10. Version History
 
-| Version | Description                                                |
-| ------- | ---------------------------------------------------------- |
-| v0.1    | 초기 프로젝트 구축 및 기본 청첩장 기능 구현                |
-| v0.2    | 모던 클래식 디자인 및 봉투 애니메이션 개선                 |
-| v0.3.1  | 스크롤 애니메이션 및 갤러리 스와이프 구현                  |
-| v0.3.2  | 배경 음악, 연락처 팝업, Toast 및 접근성 개선               |
-| v0.3.3  | 컴포넌트, Custom Hook, 유틸리티 및 CSS 분리                |
-| v0.4.1  | 카카오맵 SDK 연동, 예식장 마커 및 지도 제어, 환경변수 설정 |
-| v0.4.2  | 네이버지도, 카카오맵, 티맵 연결 및 앱 실행 예외 처리       |
+| Version | Description                                                   |
+| ------- | ------------------------------------------------------------- |
+| v0.1    | 초기 프로젝트 구축 및 기본 청첩장 기능 구현                   |
+| v0.2    | 모던 클래식 디자인 및 봉투 애니메이션 개선                    |
+| v0.3.1  | 스크롤 애니메이션 및 갤러리 스와이프 구현                     |
+| v0.3.2  | 배경 음악, 연락처 팝업, Toast 및 접근성 개선                  |
+| v0.3.3  | 컴포넌트, Custom Hook, 유틸리티 및 CSS 분리                   |
+| v0.4.1  | 카카오맵 SDK 연동, 예식장 마커 및 지도 제어, 환경변수 설정    |
+| v0.4.2  | 네이버지도, 카카오맵, 티맵 연결 및 앱 실행 예외 처리          |
+| v0.4.3  | 카카오톡 공유 SDK 연동, Feed 템플릿, 공유 이미지 및 오류 처리 |
 
 ---
 
@@ -683,8 +742,11 @@ Modern Classic
 - [x] 접속 기기별 지도 연결 처리
 - [x] 앱 실행 실패 시 대체 연결 처리
 - [ ] 실제 모바일 기기 내비게이션 테스트
-- [ ] Kakao JavaScript SDK 연동
-- [ ] 카카오톡 공유 메시지 구성
+- [x] Kakao JavaScript SDK 연동
+- [x] 카카오톡 공유 메시지 구성
+- [ ] 실제 카카오톡 공유 테스트
+- [ ] 실제 공유 이미지 표시 확인
+- [ ] 배포 환경 도메인 설정
 
 ### v0.5 - Wedding Contents
 

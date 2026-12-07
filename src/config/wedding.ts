@@ -126,4 +126,16 @@ export const wedding: WeddingConfig = {
     bus: "○○ 웨딩홀 정류장 하차",
     parking: "웨딩홀 내 주차장 이용",
   },
+
+  share: {
+    title: "",
+    description: "",
+
+    image: "",
+
+    imageWidth: 1200,
+    imageHeight: 900,
+
+    buttonTitle: "청첩장 보기",
+  },
 };

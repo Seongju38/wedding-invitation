@@ -1,0 +1,120 @@
+/* ========================================
+   Share Actions
+======================================== */
+
+.share-actions {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  width: 100%;
+
+  margin-top: 30px;
+}
+
+.share-actions .outline-button {
+  margin-top: 0;
+}
+
+/* ========================================
+   Kakao Share
+======================================== */
+
+.kakao-share {
+  width: 100%;
+}
+
+.kakao-share-button {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px 18px;
+
+  border: 1px solid #fee500;
+  border-radius: 4px;
+
+  background: #fee500;
+
+  color: #191919;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+
+.kakao-share-button svg {
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 20px;
+}
+
+.kakao-share-button:active {
+  background: #eed600;
+}
+
+.kakao-share-button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+/* ========================================
+   Share Loading
+======================================== */
+
+.share-spinner {
+  display: block;
+
+  width: 18px;
+  height: 18px;
+
+  border: 2px solid #19191930;
+  border-top-color: #191919;
+
+  border-radius: 50%;
+
+  animation: share-spin 0.8s linear infinite;
+}
+
+@keyframes share-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   Share Error
+======================================== */
+
+.share-error {
+  margin: 12px 0 4px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  line-height: 1.8;
+
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* ========================================
+   Responsive
+======================================== */
+
+@media (max-width: 350px) {
+  .kakao-share-button {
+    font-size: 13px;
+  }
+}

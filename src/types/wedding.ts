@@ -55,10 +55,24 @@ export interface WeddingConfig {
     bus: string;
     parking: string;
   };
+
+  share: WeddingShareConfig;
 }
 
 export interface WeddingLocation {
   latitude: number;
   longitude: number;
   level: number;
+}
+
+export interface WeddingShareConfig {
+  title: string;
+  description: string;
+
+  image: string;
+
+  imageWidth?: number;
+  imageHeight?: number;
+
+  buttonTitle: string;
 }
