@@ -132,8 +132,6 @@ React와 TypeScript를 기반으로 제작하는 모바일 청첩장 웹 애플�
 
 ### Share Invitation
 
-### Share Invitation
-
 - Kakao JavaScript SDK를 활용한 카카오톡 공유
 - 기본 Feed 템플릿 기반 공유 메시지 구성
 - 예식 정보 기반 공유 제목 및 설명 자동 생성

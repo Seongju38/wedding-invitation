@@ -131,7 +131,7 @@ export const wedding: WeddingConfig = {
     title: "",
     description: "",
 
-    image: "",
+    image: "/photos/share_example.jpg",
 
     imageWidth: 1200,
     imageHeight: 900,
